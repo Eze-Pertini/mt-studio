@@ -19,7 +19,7 @@ Los precios viven en un solo archivo: [`src/data/precios.js`](../src/data/precio
 - Tienda online $ 19.900 por mes
 - Página para tu servicio $ 10.900 por mes
 - El `inicial`: "Al empezar, $ 20.000 por única vez, que reservan tu dominio y el servidor." La `nota` va en el mismo párrafo: "Precio final, con Factura C." Juntos, para que la primera pantalla entre en un teléfono de 360×740.
-- Cada plantilla de la página toma el abono de su paquete por el `id` (`tienda` o `sitio`), y el paso 2 de "Cómo funciona" toma el monto de `inicial`: al cambiar el número en `precios.js`, cambia en todos lados. Los mensajes de WhatsApp de las plantillas no llevan el precio, así no quedan viejos.
+- La tarjeta de cada grupo de plantillas (tiendas y páginas de servicios) toma el abono de su paquete por el `id` (`tienda` o `sitio`), con el pago inicial y la nota, y el paso 2 de "Cómo funciona" toma el monto de `inicial`: al cambiar el número en `precios.js`, cambia en todos lados. Los mensajes de WhatsApp de las plantillas no llevan el precio, así no quedan viejos.
 
 ## El 1/1/2027: fin del precio de diciembre
 

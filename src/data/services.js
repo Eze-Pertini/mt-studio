@@ -358,7 +358,7 @@ export const services = [
     id: 'abono-mensual',
     slug: 'abono-mensual',
     updatedAt: '2026-12-07',
-    icon: '◎',
+    icon: '❖',
     color: 'violet',
     accentHex: '#8B5CF6',
 

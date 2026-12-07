@@ -17,6 +17,10 @@ import { t } from '@i18n/uiText'
  * Cada plantilla va en una "tira" (elegida el 07/12/2026 entre tres maquetas):
  * sus tres pantallas de celular y la de la compu a la vista. En el celular la
  * tira se desliza de costado.
+ *
+ * Arriba de cada grupo, lo que trae (plantillas.incluye en uiText.js) y una
+ * tarjeta con el abono, el pago inicial y un botón de WhatsApp (elegido por
+ * Ezequiel el 07/12/2026 entre dos maquetas). Sin precio cargado, va solo la lista.
  */
 
 const whatsapp = (msg) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
@@ -45,6 +49,48 @@ function Notebook({ src, alt, sizes }) {
       </div>
       <div className="-mx-3 h-2.5 rounded-b-xl border-x border-b border-white/10 bg-gradient-to-b from-[#252c39] to-[#11161f]"
            aria-hidden="true" />
+    </div>
+  )
+}
+
+function Incluye({ tipo, precio, precios, tx, lang }) {
+  return (
+    <div className={`mb-8 grid gap-5 ${precio ? 'lg:grid-cols-[1fr_360px] lg:items-start' : ''}`}>
+      <div className="glass-card p-5 sm:p-7">
+        <p className="mb-4 font-semibold text-text-primary">{tx('incluyeTitulo')[tipo]}</p>
+        <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
+          {tx('incluye')[tipo].map((item) => (
+            <li key={item} className="flex gap-2.5 text-sm text-text-secondary leading-relaxed">
+              <span className="text-violet-300 shrink-0" aria-hidden="true">✓</span>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      {precio && (
+        <div className="glass-card p-5 sm:p-7 border border-violet-400/40">
+          <p className="text-sm text-text-secondary">{tx('abono')}</p>
+          <p className="mt-1">
+            <span className="text-4xl font-bold text-text-primary">{precio.monto}</span>{' '}
+            <span className="text-text-secondary">{t(lang, 'serviceDetail.perMonth')}</span>
+          </p>
+          {(precios.inicial || precios.nota) && (
+            <p className="mt-3 text-sm text-text-muted leading-relaxed">
+              {[precios.inicial?.texto, precios.nota].filter(Boolean).join(' ')}
+            </p>
+          )}
+          {/* data-cta: ver docs/MEDICION.md. */}
+          <a href={whatsapp(tx('grupoMsg')[tipo])} target="_blank" rel="noopener noreferrer"
+             data-cta={`plantillas_grupo_${tipo}`}
+             className="mt-5 flex w-full items-center justify-center gap-2 px-6 py-3 rounded-pill font-semibold text-white text-sm
+                        bg-gradient-violet-cyan hover:opacity-90 active:scale-95 transition-all duration-200
+                        focus-visible:ring-2 focus-visible:ring-violet-400">
+            <WhatsAppIcon />
+            {tx('grupoCta')[tipo]}
+          </a>
+          <p className="mt-3 text-center text-xs text-text-muted">{tx('sinPermanencia')}</p>
+        </div>
+      )}
     </div>
   )
 }
@@ -114,14 +160,10 @@ export default function PlantillasSection() {
 
         {grupos.map((g) => (
           <div key={g.tipo} className="mt-12">
-            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-subtle pb-3">
+            <div className="mb-5 border-b border-subtle pb-3">
               <h3 className="text-lg font-bold text-text-primary">{tx('grupos')[g.tipo]}</h3>
-              {g.precio && (
-                <p className="text-sm text-text-secondary">
-                  <span className="font-semibold text-text-primary">{g.precio.monto}</span> {t(lang, 'serviceDetail.perMonth')}
-                </p>
-              )}
             </div>
+            <Incluye tipo={g.tipo} precio={g.precio} precios={precios} tx={tx} lang={lang} />
             <div className="flex flex-col gap-6">
               {g.items.map((p) => <Plantilla key={p.id} p={p} tx={tx} />)}
             </div>

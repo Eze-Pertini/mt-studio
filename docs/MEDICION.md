@@ -42,6 +42,7 @@ Cualquier enlace a `https://wa.me/…` cuenta solo. Para saber cuál fue, poné 
 | `servicio_despues_del_envio` / `contacto_despues_del_envio` | "Seguir por WhatsApp", después de enviar el formulario |
 | `contacto_tarjeta` | Tarjeta de WhatsApp en /contacto |
 | `plantilla_<id>` | "Quiero esta plantilla", en cada plantilla de /servicios/abono-mensual: `plantilla_nacar`, `plantilla_bardal`, `plantilla_lirea`, `plantilla_amelia`, `plantilla_manos` y `plantilla_contador` (el id de `src/data/plantillas.js`). El mensaje precargado nombra la plantilla |
+| `plantillas_grupo_tienda`, `plantillas_grupo_sitio` | "Quiero mi tienda" y "Quiero mi página", en la tarjeta del abono de cada grupo de /servicios/abono-mensual (desde el 07/12/2026). El mensaje precargado no nombra una plantilla |
 | `plantillas_a_medida` | "Consultar por un diseño personalizado", debajo de las plantillas |
 
 De qué página vino el clic lo dice la página del evento en GA4. Además, el mensaje precargado de cada servicio nombra el servicio, así que en WhatsApp también se ve.

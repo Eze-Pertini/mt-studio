@@ -46,5 +46,5 @@ Las ocho páginas de servicio tienen la misma estructura, en este orden:
 | Opciones del formulario | `src/i18n/uiText.js`: `contact.serviceOptions`. El `id` es lo que llega a GA4 como `form_service`: si se cambia, los informes lo ven como otro servicio (ver [MEDICION.md](MEDICION.md)) |
 | El formulario | [`src/components/ui/ContactForm.jsx`](../src/components/ui/ContactForm.jsx), el mismo que en /contacto |
 | Plantillas de Web con abono mensual: nombre, rubro, descripción, para quién y capturas | `src/data/plantillas.js`, también el sub-objeto `en`. Las capturas van en `public/plantillas/<id>/`; después de cambiar una, correr `python scripts/generate-image-variants.py` (ver [SEO.md](SEO.md)) |
-| Textos de la sección de plantillas: título, botones, mensajes de WhatsApp y diseño personalizado | `src/i18n/uiText.js`: `plantillas` |
+| Textos de la sección de plantillas: título, lo que trae cada grupo (`incluye`), la tarjeta del abono, botones, mensajes de WhatsApp y diseño personalizado | `src/i18n/uiText.js`: `plantillas`. Antes de sumar un punto a `incluye`, ver [AFIRMACIONES.md](AFIRMACIONES.md) |
 | Pasos de "Cómo funciona" (por ahora, solo en Web con abono mensual) | `src/data/services.js`: `pasos`, también en `en`. `{inicial}` se reemplaza por el pago inicial de `precios.js` |

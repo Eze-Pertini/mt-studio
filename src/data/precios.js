@@ -6,9 +6,16 @@
  * Vercel compila y publica solo. Paso a paso en docs/PRECIOS.md.
  *
  * Cada servicio con precios lleva:
- *   paquetes  lista de { nombre, desde }.
- *             desde: número entero, sin puntos ni signos (250000, no "$250.000").
+ *   paquetes  lista de { nombre, desde } o de { id, nombre, mensual }.
+ *             desde:   número entero, sin puntos ni signos (250000, no "$250.000").
+ *                      Se ve "desde $ 250.000".
+ *             mensual: lo mismo, para un abono fijo: se ve "$ 19.900 por mes".
  *             null = ese paquete no se muestra.
+ *             id:      opcional; con él, otras partes de la página toman ese
+ *                      precio (las plantillas, el suyo según sean tienda o sitio).
+ *   inicial   opcional: lo que se paga una sola vez al empezar.
+ *             { monto, texto: { es, en } }: monto es un número entero, como
+ *             desde, y el texto lleva {monto} donde va el importe.
  *   incluye   lo que va con cualquiera de los paquetes, sin el verbo: la página
  *             arma "Incluye" o "Incluyen" según cuántos paquetes se vean.
  *             Es una promesa: tiene que ser cierta (docs/AFIRMACIONES.md).
@@ -49,6 +56,26 @@ export const precios = {
       en: 'Every 20 extra products, ARS 20,000.',
     },
   },
+  // Web con abono mensual: tiendas y páginas de servicios hechas con nuestras
+  // plantillas de WordPress. Precios y condiciones decididos el 07/12/2026
+  // (ver docs/PRECIOS.md). Cada plantilla toma su abono de acá por el id.
+  'abono-mensual': {
+    paquetes: [
+      { id: 'tienda', nombre: { es: 'Tienda online', en: 'Online store' }, mensual: 19900 },
+      { id: 'sitio', nombre: { es: 'Página para tu servicio', en: 'Page for your service' }, mensual: 10900 },
+    ],
+    inicial: {
+      monto: 20000,
+      texto: {
+        es: 'Al empezar, {monto} por única vez, que reservan tu dominio y el servidor.',
+        en: 'To get started, a one-time {monto} that reserves your domain and the server.',
+      },
+    },
+    nota: {
+      es: 'Precio final, con Factura C.',
+      en: 'Final price (Type C invoice).',
+    },
+  },
 }
 
 const SIMBOLO = {
@@ -59,10 +86,26 @@ const SIMBOLO = {
 // Un precio mal cargado tiene que frenar el build, no publicarse como "$NaN":
 // si el build falla, Vercel deja publicada la versión anterior.
 if (!SIMBOLO[MONEDA]) throw new Error(`precios.js: MONEDA tiene que ser 'ARS' o 'USD', no "${MONEDA}"`)
+const montoValido = (n) => Number.isInteger(n) && n > 0
 for (const [slug, s] of Object.entries(precios)) {
   for (const p of s.paquetes) {
-    if (p.desde !== null && !(Number.isInteger(p.desde) && p.desde > 0)) {
+    // Cada paquete lleva desde o mensual, no los dos.
+    if (('desde' in p) === ('mensual' in p)) {
+      throw new Error(`precios.js: el paquete "${p.nombre.es}" (${slug}) tiene que llevar "desde" o "mensual", uno solo`)
+    }
+    const monto = p.desde ?? p.mensual
+    if (monto !== null && !montoValido(monto)) {
       throw new Error(`precios.js: el precio de "${p.nombre.es}" (${slug}) tiene que ser un número entero, sin puntos ni signos (ej. 250000)`)
+    }
+  }
+  if (s.inicial) {
+    if (!montoValido(s.inicial.monto)) {
+      throw new Error(`precios.js: el monto de "inicial" de "${slug}" tiene que ser un número entero, sin puntos ni signos (ej. 20000)`)
+    }
+    for (const idioma of ['es', 'en']) {
+      if (!(typeof s.inicial.texto?.[idioma] === 'string' && s.inicial.texto[idioma].includes('{monto}'))) {
+        throw new Error(`precios.js: el texto de "inicial" de "${slug}" en "${idioma}" tiene que existir y llevar {monto} donde va el importe`)
+      }
     }
   }
   for (const campo of ['nota', 'adicional']) {
@@ -73,17 +116,27 @@ for (const [slug, s] of Object.entries(precios)) {
   }
 }
 
-/** Paquetes con precio de un servicio, listos para mostrar; null si no hay ninguno. */
+// A mano y no con Intl: Node y el navegador pueden separar el símbolo con
+// espacios distintos, y esa diferencia rompe la hidratación del HTML.
+function formatear(n, en) {
+  return `${SIMBOLO[MONEDA][en ? 'en' : 'es']} ${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '.')}`
+}
+
+/**
+ * Paquetes con precio de un servicio, listos para mostrar; null si no hay ninguno.
+ * Cada paquete: { id, nombre, monto, mensual }, con mensual = true si es un abono.
+ * inicial: { texto, monto } o null.
+ */
 export function preciosDe(slug, lang) {
   const s = precios[slug]
   const en = lang === 'en'
   const paquetes = (s?.paquetes ?? [])
-    .filter((p) => p.desde !== null)
+    .filter((p) => (p.desde ?? p.mensual) !== null)
     .map((p) => ({
+      id: p.id ?? null,
       nombre: en ? p.nombre.en : p.nombre.es,
-      // A mano y no con Intl: Node y el navegador pueden separar el símbolo con
-      // espacios distintos, y esa diferencia rompe la hidratación del HTML.
-      monto: `${SIMBOLO[MONEDA][en ? 'en' : 'es']} ${String(p.desde).replace(/\B(?=(\d{3})+(?!\d))/g, en ? ',' : '.')}`,
+      monto: formatear(p.desde ?? p.mensual, en),
+      mensual: 'mensual' in p,
     }))
   if (!paquetes.length) return null
   const texto = en ? s.incluye?.en : s.incluye?.es
@@ -95,5 +148,10 @@ export function preciosDe(slug, lang) {
   }
   const nota = s.nota ? (en ? s.nota.en : s.nota.es) : null
   const adicional = s.adicional ? (en ? s.adicional.en : s.adicional.es) : null
-  return { paquetes, incluye, nota, adicional }
+  let inicial = null
+  if (s.inicial) {
+    const monto = formatear(s.inicial.monto, en)
+    inicial = { monto, texto: s.inicial.texto[en ? 'en' : 'es'].replace('{monto}', monto) }
+  }
+  return { paquetes, incluye, nota, adicional, inicial }
 }

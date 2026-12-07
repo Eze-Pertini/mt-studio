@@ -30,7 +30,7 @@
       ]
     },
     {
-      "source": "/(projects|img|my-favicon)/(.*)",
+      "source": "/(projects|img|my-favicon|plantillas)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

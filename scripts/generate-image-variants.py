@@ -40,7 +40,7 @@ DERIVED = 'media'
 
 # Carpetas con imagenes de contenido. Los favicons quedan afuera: son
 # chicos y tienen tamaños fijos por especificacion.
-SOURCES = ['projects', 'img', 'blog']
+SOURCES = ['projects', 'img', 'blog', 'plantillas']
 WIDTHS = [480, 768, 1200]
 QUALITY = 82
 

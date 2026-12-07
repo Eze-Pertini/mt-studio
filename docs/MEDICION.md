@@ -5,7 +5,7 @@ Dos conversiones, para GA4 y, cuando exista la cuenta, para Google Ads:
 | Conversión | Evento de GA4 | Cuándo se dispara |
 |---|---|---|
 | Clic en WhatsApp | `whatsapp_click`, con el parámetro `cta` | Cualquier clic en un enlace a `wa.me`, sin importar el texto del botón |
-| Formulario enviado | `generate_lead`, con el parámetro `form_service` (el id de la opción elegida: `pagina-web`, `landing-page`, `tienda-online`, `tiendanube` (desde el 23/11/2026), `sistema-a-medida`, `integracion-arca`, `mantenimiento`, `otro` o `sin_elegir`) | Cuando EmailJS respondió bien. Tocar el botón no cuenta |
+| Formulario enviado | `generate_lead`, con el parámetro `form_service` (el id de la opción elegida: `pagina-web`, `landing-page`, `tienda-online`, `tiendanube` (desde el 23/11/2026), `abono-mensual` (desde el 07/12/2026; mientras la página sea un borrador, la opción solo aparece en ella), `sistema-a-medida`, `integracion-arca`, `mantenimiento`, `otro` o `sin_elegir`) | Cuando EmailJS respondió bien. Tocar el botón no cuenta |
 
 ## Dónde está cada cosa
 
@@ -41,6 +41,8 @@ Cualquier enlace a `https://wa.me/…` cuenta solo. Para saber cuál fue, poné 
 | `servicio_formulario` / `contacto_formulario` | Botón al lado de "Enviar mensaje", en un servicio o en /contacto |
 | `servicio_despues_del_envio` / `contacto_despues_del_envio` | "Seguir por WhatsApp", después de enviar el formulario |
 | `contacto_tarjeta` | Tarjeta de WhatsApp en /contacto |
+| `plantilla_<id>` | "Quiero esta plantilla", en cada plantilla de /servicios/abono-mensual: `plantilla_nacar`, `plantilla_bardal`, `plantilla_lirea`, `plantilla_amelia`, `plantilla_manos` y `plantilla_contador` (el id de `src/data/plantillas.js`). El mensaje precargado nombra la plantilla |
+| `plantillas_a_medida` | "Consultar por un diseño personalizado", debajo de las plantillas |
 
 De qué página vino el clic lo dice la página del evento en GA4. Además, el mensaje precargado de cada servicio nombra el servicio, así que en WhatsApp también se ve.
 

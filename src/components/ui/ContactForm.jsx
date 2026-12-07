@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import emailjs from '@emailjs/browser'
 import { motion, AnimatePresence } from 'framer-motion'
 import { WHATSAPP_NUMBER, EMAIL, EMAILJS } from '@data/config'
+import { services } from '@data/services'
 import { registrarFormulario } from '@services/analytics'
 import WhatsAppIcon from '@components/ui/WhatsAppIcon'
 import { useLanguage } from '@i18n/LanguageContext'
@@ -17,6 +18,10 @@ import { t } from '@i18n/uiText'
  * origen           va en el data-cta de sus botones de WhatsApp: dice desde dónde
  *                  se escribió ('contacto' o 'servicio').
  */
+
+// La opción de un servicio en borrador (draft en services.js) solo aparece en
+// su propia página, donde viene elegida. Al publicarlo, aparece en todas.
+const borradores = new Set(services.filter((s) => s.draft).map((s) => s.id))
 export default function ContactForm({ servicioInicial = '', origen = 'contacto' }) {
   const { lang } = useLanguage()
   const c = (key) => t(lang, `contact.${key}`)
@@ -26,7 +31,7 @@ export default function ContactForm({ servicioInicial = '', origen = 'contacto' 
   const [status, setStatus]   = useState('idle') // idle | sending | sent | error
   const [touched, setTouched] = useState({})
 
-  const opciones = c('serviceOptions')
+  const opciones = c('serviceOptions').filter((o) => !borradores.has(o.id) || o.id === servicioInicial)
   const servicio = opciones.find((o) => o.id === form.service)?.label ?? ''
 
   const handleChange = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))

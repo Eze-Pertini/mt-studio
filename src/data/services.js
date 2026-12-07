@@ -348,6 +348,151 @@ export const services = [
     },
   },
 
+  // ── Web con abono mensual ────────────────────────────────────────
+  // Tiendas y páginas de servicios hechas con las plantillas del sistema de
+  // tiendas de WordPress, por un abono mensual (decidido el 07/12/2026).
+  // Precios en src/data/precios.js; plantillas en src/data/plantillas.js; qué
+  // incluye y de dónde sale cada promesa, en docs/AFIRMACIONES.md.
+  // BORRADOR hasta comprobar los nombres de las marcas de ejemplo: no se
+  // prerenderiza, no está en el menú ni en el sitemap y lleva noindex.
+  {
+    id: 'abono-mensual',
+    slug: 'abono-mensual',
+    draft: true,
+    updatedAt: '2026-12-07',
+    icon: '◎',
+    color: 'violet',
+    accentHex: '#8B5CF6',
+
+    title:       'Web con abono mensual',
+    tagline:     'Tu tienda o tu página, lista y mantenida por mes',
+    description: 'Elegís una de nuestras plantillas de tienda online o de página para tu servicio, la armamos con tu marca y la mantenemos funcionando por un abono fijo cada mes.',
+
+    heroTitle:    'Tu tienda online o tu página web, con un abono mensual',
+    heroSubtitle: 'Para negocios y profesionales que quieren su tienda o su página sin pagar el armado: elegís una plantilla, la armamos con tu marca y la mantenemos.',
+
+    // En escritorio, la primera pantalla muestra dos plantillas en marcos de
+    // notebook y teléfono; el clic baja a las plantillas.
+    heroCapturas: {
+      laptop: { image: '/plantillas/nacar/compu-inicio.webp', href: '#plantillas', alt: 'La plantilla Nácar en una notebook' },
+      phone:  { mobileImage: '/plantillas/manos/celular-inicio.webp', href: '#plantillas', alt: 'La plantilla Manos Mágicas en un teléfono' },
+    },
+    plantillas: true,
+
+    problem: {
+      title: 'Una web a medida es una inversión grande de entrada',
+      body:  'Armar una tienda o una página desde cero lleva tiempo y se paga al principio. Después hay que mantenerla: actualizaciones, copias de seguridad, mails que lleguen y alguien que lo resuelva cuando algo falla. Con el abono arrancás con una plantilla probada, con tu marca, y de todo eso nos ocupamos nosotros.',
+    },
+
+    benefits: [
+      { icon: '◇', title: 'Con tu marca',                    desc: 'Armamos la plantilla con tu logo, tus colores, tus fotos y tus textos.' },
+      { icon: '◈', title: 'Nos ocupamos del mantenimiento',  desc: 'Actualizaciones, seguridad y copias de seguridad todas las noches, guardadas fuera del servidor. Vos te ocupás de tu negocio.' },
+      { icon: '⬡', title: 'La cambiás vos',                  desc: 'Desde tu panel cambiás tus productos o tus servicios, los precios, las fotos y tus datos, sin tocar código. Además, hasta 2 cambios por mes los hacemos nosotros.' },
+      { icon: '✦', title: 'Sin permanencia',                 desc: 'Pagás mes a mes y das de baja cuando quieras. Si te vas, te llevás tus textos y tus fotos (y en una tienda, tus pedidos y tus clientes en una planilla), y el dominio sigue siendo tuyo.' },
+    ],
+
+    // {inicial} se reemplaza por el monto de "inicial" de precios.js.
+    pasos: [
+      { title: 'Elegís la plantilla',     desc: 'La que mejor va con tu rubro. Si querés otro diseño, lo charlamos.' },
+      { title: 'Nos mandás tu material',  desc: 'Tu logo, fotos y textos y, si es una tienda, tus productos en una planilla. Con el material se abonan los {inicial} que reservan tu dominio y el servidor.' },
+      { title: 'La armamos con tu marca', desc: 'Con tus colores, tus fotos y tus datos, y la revisamos en celular y en compu.' },
+      { title: 'La publicamos',           desc: 'El primer mes se paga al publicarla, y después se renueva solo cada 30 días con Mercado Pago.' },
+    ],
+
+    featuresBody: 'Lo que va con el abono, sea una tienda o una página para tu servicio.',
+    features: [
+      'La plantilla que elijas, armada con tu logo, tus colores, tus fotos y tus textos',
+      'Tu dominio .com.ar a tu nombre, con la renovación de cada año incluida',
+      'Servidor con https y el envío de los mails de tu sitio (pedidos o consultas)',
+      'Copias de seguridad todas las noches, cifradas y guardadas fuera del servidor',
+      'Actualizaciones de WordPress y de los plugins, y seguridad',
+      'Un panel propio («Mi tienda» o «Mi sitio») para cambiar tus datos sin tocar WordPress',
+      'Hasta 2 cambios por mes sobre lo que ya está publicado',
+      'En las tiendas: Mercado Pago con tu cuenta, descuento por transferencia, envíos con tus tarifas, retiro en el local y cuenta para tus compradores',
+      'En las tiendas: la carga de hasta 30 productos desde una planilla de Excel (los demás los sumás desde tu panel)',
+      'En las páginas de servicios: tus servicios con botón de WhatsApp, opiniones, preguntas frecuentes y un formulario de consulta que te llega por mail y queda en tu panel',
+    ],
+    // Va debajo de la lista como "No incluye: …". Sin el verbo ni el punto.
+    excluye: 'las comisiones de Mercado Pago ni las de los envíos, la producción de fotos ni las secciones o funciones nuevas, que se cotizan aparte',
+
+    // Lo que usa el sistema de tiendas (ver docs/AFIRMACIONES.md).
+    technologies: ['WordPress', 'WooCommerce', 'Mercado Pago'],
+
+    cta: {
+      title:    '¿Qué plantilla va con tu negocio?',
+      subtitle: 'Contanos a qué te dedicás y qué necesitás mostrar o vender. Te decimos cuál conviene y qué necesitamos para arrancar.',
+    },
+
+    // No hay un cliente para mostrar todavía: la prueba baja a las plantillas.
+    prueba:     { ancla: 'plantillas', texto: 'Mirá las plantillas en celular y en compu' },
+    formulario: 'abono-mensual',
+
+    seo: {
+      title:       'Tienda online o página web con abono mensual',
+      description: 'Elegí una plantilla de tienda online o de página para tu servicio. La armamos con tu marca y la mantenemos por un abono mensual, sin permanencia.',
+    },
+
+    en: {
+      title:       'Website on a monthly plan',
+      tagline:     'Your store or your page, ready and maintained every month',
+      description: 'Pick one of our online store or service page templates. We set it up with your brand and keep it running for a fixed monthly fee.',
+
+      heroTitle:    'Your online store or website, on a monthly plan',
+      heroSubtitle: 'For businesses and professionals who want their own store or page without paying for the build: pick a template, we set it up with your brand and maintain it.',
+
+      heroCapturas: {
+        laptop: { image: '/plantillas/nacar/compu-inicio.webp', href: '#plantillas', alt: 'The Nácar template on a laptop' },
+        phone:  { mobileImage: '/plantillas/manos/celular-inicio.webp', href: '#plantillas', alt: 'The Manos Mágicas template on a phone' },
+      },
+
+      problem: {
+        title: 'A custom website is a big upfront investment',
+        body:  'Building a store or a page from scratch takes time and is paid up front. Then it needs upkeep: updates, backups, emails that get delivered, and someone to fix things when something breaks. With the monthly plan you start from a proven template with your brand, and we take care of all that.',
+      },
+
+      benefits: [
+        { icon: '◇', title: 'With your brand',            desc: 'We set up the template with your logo, your colors, your photos, and your copy.' },
+        { icon: '◈', title: 'We handle the upkeep',       desc: 'Updates, security, and nightly backups stored off the server. You focus on your business.' },
+        { icon: '⬡', title: 'You can change it',         desc: 'From your dashboard you change your products or services, prices, photos, and details, without touching code. On top of that, we make up to 2 changes a month for you.' },
+        { icon: '✦', title: 'No minimum term',            desc: 'You pay month to month and cancel whenever you want. If you leave, you take your copy and photos (and for a store, your orders and customers in a spreadsheet), and the domain is still yours.' },
+      ],
+
+      pasos: [
+        { title: 'Pick the template',        desc: 'The one that best fits your business. If you want a different design, let’s talk.' },
+        { title: 'Send us your material',    desc: 'Your logo, photos, and copy and, for a store, your products in a spreadsheet. With the material you pay the {inicial} that reserve your domain and the server.' },
+        { title: 'We set it up on-brand',    desc: 'With your colors, photos, and details, checked on a phone and on a computer.' },
+        { title: 'We publish it',            desc: 'The first month is paid when it goes live, and then it renews automatically every 30 days through Mercado Pago.' },
+      ],
+
+      featuresBody: 'What comes with the monthly plan, for a store or a page for your service.',
+      features: [
+        'The template you pick, set up with your logo, colors, photos, and copy',
+        'Your .com.ar domain in your name, with each yearly renewal included',
+        'Server with https and delivery of your site’s emails (orders or inquiries)',
+        'Nightly backups, encrypted and stored off the server',
+        'WordPress and plugin updates, and security',
+        'Your own dashboard (“Mi tienda” or “Mi sitio”) to change your details without touching WordPress',
+        'Up to 2 changes a month to what is already published',
+        'For stores: Mercado Pago with your account, bank transfer discount, shipping with your rates, local pickup, and customer accounts',
+        'For stores: up to 30 products uploaded from an Excel spreadsheet (you add the rest from your dashboard)',
+        'For service pages: your services with a WhatsApp button, reviews, FAQs, and an inquiry form that reaches you by email and stays in your dashboard',
+      ],
+      excluye: 'Mercado Pago or shipping fees, product photography, or new sections or features, which are quoted separately',
+
+      cta: {
+        title:    'Which template fits your business?',
+        subtitle: 'Tell us what you do and what you need to show or sell. We will tell you which one fits and what we need to get started.',
+      },
+
+      prueba: { ancla: 'plantillas', texto: 'See the templates on a phone and on a computer' },
+
+      seo: {
+        title:       'Online store or website on a monthly plan',
+        description: 'Pick an online store or service page template. We set it up with your brand and maintain it for a monthly fee, with no minimum term.',
+      },
+    },
+  },
+
   // ─────────────────────────────────────────────────────────────────
   {
     id: 'sistemas-web',

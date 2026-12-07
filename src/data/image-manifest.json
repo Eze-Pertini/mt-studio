@@ -408,5 +408,341 @@
         "src": "/media/img/founder-1200.b5d1be6a.webp"
       }
     ]
+  },
+  "/plantillas/amelia/celular-ficha.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/amelia/celular-ficha-480.b4d790cb.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/amelia/celular-ficha-768.922effbb.webp"
+      }
+    ]
+  },
+  "/plantillas/amelia/celular-inicio.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/amelia/celular-inicio-480.33820545.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/amelia/celular-inicio-768.5f029330.webp"
+      }
+    ]
+  },
+  "/plantillas/amelia/celular-tienda.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/amelia/celular-tienda-480.fe75f7eb.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/amelia/celular-tienda-768.50155802.webp"
+      }
+    ]
+  },
+  "/plantillas/amelia/compu-inicio.webp": {
+    "width": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/amelia/compu-inicio-480.b3cb6ad3.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/amelia/compu-inicio-768.00b7c811.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/media/plantillas/amelia/compu-inicio-1200.10aa15a7.webp"
+      }
+    ]
+  },
+  "/plantillas/bardal/celular-ficha.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/bardal/celular-ficha-480.9e3ff511.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/bardal/celular-ficha-768.964780a0.webp"
+      }
+    ]
+  },
+  "/plantillas/bardal/celular-inicio.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/bardal/celular-inicio-480.e864bcb2.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/bardal/celular-inicio-768.69eac3a1.webp"
+      }
+    ]
+  },
+  "/plantillas/bardal/celular-tienda.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/bardal/celular-tienda-480.c5515c19.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/bardal/celular-tienda-768.d4dc03a1.webp"
+      }
+    ]
+  },
+  "/plantillas/bardal/compu-inicio.webp": {
+    "width": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/bardal/compu-inicio-480.f6162848.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/bardal/compu-inicio-768.8d196058.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/media/plantillas/bardal/compu-inicio-1200.68e8903c.webp"
+      }
+    ]
+  },
+  "/plantillas/contador/celular-contacto.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/contador/celular-contacto-480.493e713f.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/contador/celular-contacto-768.56b4bcd3.webp"
+      }
+    ]
+  },
+  "/plantillas/contador/celular-inicio.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/contador/celular-inicio-480.4f6ee9fc.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/contador/celular-inicio-768.2c9ce948.webp"
+      }
+    ]
+  },
+  "/plantillas/contador/celular-servicios.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/contador/celular-servicios-480.4eaf9e36.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/contador/celular-servicios-768.1ecf22b7.webp"
+      }
+    ]
+  },
+  "/plantillas/contador/compu-inicio.webp": {
+    "width": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/contador/compu-inicio-480.89919908.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/contador/compu-inicio-768.af70cf22.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/media/plantillas/contador/compu-inicio-1200.052977bc.webp"
+      }
+    ]
+  },
+  "/plantillas/lirea/celular-ficha.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/lirea/celular-ficha-480.7a1df83c.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/lirea/celular-ficha-768.54f50f0e.webp"
+      }
+    ]
+  },
+  "/plantillas/lirea/celular-inicio.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/lirea/celular-inicio-480.244c0a58.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/lirea/celular-inicio-768.de081f10.webp"
+      }
+    ]
+  },
+  "/plantillas/lirea/celular-tienda.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/lirea/celular-tienda-480.bebaffd8.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/lirea/celular-tienda-768.9e15664a.webp"
+      }
+    ]
+  },
+  "/plantillas/lirea/compu-inicio.webp": {
+    "width": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/lirea/compu-inicio-480.0b5aec24.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/lirea/compu-inicio-768.98eea4b3.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/media/plantillas/lirea/compu-inicio-1200.b11d45af.webp"
+      }
+    ]
+  },
+  "/plantillas/manos/celular-contacto.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/manos/celular-contacto-480.3ae98a94.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/manos/celular-contacto-768.cf6e2114.webp"
+      }
+    ]
+  },
+  "/plantillas/manos/celular-inicio.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/manos/celular-inicio-480.e2e982bd.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/manos/celular-inicio-768.e1806ec6.webp"
+      }
+    ]
+  },
+  "/plantillas/manos/celular-servicios.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/manos/celular-servicios-480.781c4db9.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/manos/celular-servicios-768.c03b0752.webp"
+      }
+    ]
+  },
+  "/plantillas/manos/compu-inicio.webp": {
+    "width": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/manos/compu-inicio-480.be5376e6.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/manos/compu-inicio-768.dea633a7.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/media/plantillas/manos/compu-inicio-1200.493a2e76.webp"
+      }
+    ]
+  },
+  "/plantillas/nacar/celular-ficha.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/nacar/celular-ficha-480.07b620f1.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/nacar/celular-ficha-768.f08760b5.webp"
+      }
+    ]
+  },
+  "/plantillas/nacar/celular-inicio.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/nacar/celular-inicio-480.2a85e5d4.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/nacar/celular-inicio-768.318ad8dc.webp"
+      }
+    ]
+  },
+  "/plantillas/nacar/celular-tienda.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/nacar/celular-tienda-480.6a1e5667.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/nacar/celular-tienda-768.03012886.webp"
+      }
+    ]
+  },
+  "/plantillas/nacar/compu-inicio.webp": {
+    "width": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/nacar/compu-inicio-480.ac287715.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/nacar/compu-inicio-768.ade70c40.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/media/plantillas/nacar/compu-inicio-1200.19623c1c.webp"
+      }
+    ]
   }
 }

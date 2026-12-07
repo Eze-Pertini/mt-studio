@@ -12,6 +12,7 @@ import RelatedLinks from '@components/ui/RelatedLinks'
 import ContactForm from '@components/ui/ContactForm'
 import WhatsAppIcon from '@components/ui/WhatsAppIcon'
 import DeviceShowcase from '@components/ui/DeviceShowcase'
+import PlantillasSection from '@components/sections/PlantillasSection'
 import { projects, getProjectBySlug, localizeProject } from '@data/projects'
 import { useLanguage } from '@i18n/LanguageContext'
 import { t } from '@i18n/uiText'
@@ -35,6 +36,14 @@ export default function ServiceDetail() {
   const precios = preciosDe(service.slug, lang)
   // Con heroProyecto, la columna derecha muestra sus capturas en vez de las tecnologías.
   const heroProyecto = service.heroProyecto ? localizeProject(getProjectBySlug(service.heroProyecto), lang) : null
+  // Con heroCapturas (sin proyecto del portfolio), las capturas que dice la ficha.
+  const heroDispositivos = heroProyecto
+    ? { laptop: heroProyecto, phone: heroProyecto,
+        laptopAlt: sd('heroLaptopAlt')(heroProyecto.title), phoneAlt: sd('heroPhoneAlt')(heroProyecto.title) }
+    : service.heroCapturas
+      ? { laptop: service.heroCapturas.laptop, phone: service.heroCapturas.phone,
+          laptopAlt: service.heroCapturas.laptop.alt, phoneAlt: service.heroCapturas.phone.alt }
+      : null
   // El mensaje precargado nombra el servicio: así se sabe de qué página vino la consulta.
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(sd('whatsappMsg')(service.title))}`
 
@@ -103,15 +112,23 @@ export default function ServiceDetail() {
                 </p>
               </FadeUp>
 
-              {/* La prueba es un proyecto en producción; el texto sale de services.js. */}
+              {/* La prueba es un proyecto en producción; el texto sale de services.js.
+                  Con `ancla` en lugar de `slug`, baja a esa parte de la misma página. */}
               {service.prueba && (
                 <FadeUp immediate delay={0.22}>
                   <p className="mb-4 text-sm text-text-secondary text-pretty">
                     <span className="text-violet-400 mr-1.5" aria-hidden="true">✓</span>
-                    <Link to={`/portfolio/${service.prueba.slug}`}
-                          className="text-text-primary underline decoration-white/25 underline-offset-4 hover:decoration-violet-400 transition-colors">
-                      {service.prueba.texto}
-                    </Link>
+                    {service.prueba.ancla ? (
+                      <a href={`#${service.prueba.ancla}`}
+                         className="text-text-primary underline decoration-white/25 underline-offset-4 hover:decoration-violet-400 transition-colors">
+                        {service.prueba.texto}
+                      </a>
+                    ) : (
+                      <Link to={`/portfolio/${service.prueba.slug}`}
+                            className="text-text-primary underline decoration-white/25 underline-offset-4 hover:decoration-violet-400 transition-colors">
+                        {service.prueba.texto}
+                      </Link>
+                    )}
                   </p>
                 </FadeUp>
               )}
@@ -123,17 +140,31 @@ export default function ServiceDetail() {
                     <ul className="flex flex-col gap-1" role="list">
                       {precios.paquetes.map((p) => (
                         <li key={p.nombre}>
-                          {/* "desde $ 130.000" va junto: si no, en 360 px el "$" quedaba solo al final de la línea. */}
+                          {/* "desde $ 130.000" va junto: si no, en 360 px el "$" quedaba solo al final de la línea.
+                              Un abono se ve "$ 19.900 por mes". */}
                           <span className="text-text-primary">{p.nombre}</span>{' '}
-                          <span className="whitespace-nowrap">
-                            {sd('priceFrom')}{' '}
-                            <span className="font-semibold text-text-primary">{p.monto}</span>
-                          </span>
+                          {p.mensual ? (
+                            <span className="whitespace-nowrap">
+                              <span className="font-semibold text-text-primary">{p.monto}</span>{' '}
+                              {sd('perMonth')}
+                            </span>
+                          ) : (
+                            <span className="whitespace-nowrap">
+                              {sd('priceFrom')}{' '}
+                              <span className="font-semibold text-text-primary">{p.monto}</span>
+                            </span>
+                          )}
                         </li>
                       ))}
                     </ul>
+                    {/* Con inicial, la nota va en el mismo párrafo: una línea menos en la primera pantalla del celular. */}
+                    {precios.inicial && (
+                      <p className="mt-1 text-text-muted text-pretty">
+                        {precios.inicial.texto}{precios.nota && ` ${precios.nota}`}
+                      </p>
+                    )}
                     {precios.incluye && <p className="mt-1 text-text-muted">{precios.incluye}</p>}
-                    {precios.nota && <p className="mt-1 text-text-muted text-pretty">{precios.nota}</p>}
+                    {precios.nota && !precios.inicial && <p className="mt-1 text-text-muted text-pretty">{precios.nota}</p>}
                   </div>
                 </FadeUp>
               )}
@@ -160,14 +191,11 @@ export default function ServiceDetail() {
               </FadeUp>
             </div>
 
-            {/* Hero visual: las capturas de heroProyecto o, si no tiene, las tecnologías */}
+            {/* Hero visual: las capturas de heroProyecto o heroCapturas o, si no tiene, las tecnologías */}
             <SlideIn immediate direction="right" delay={0.2}>
-              {heroProyecto ? (
+              {heroDispositivos ? (
                 <div className="hidden lg:block">
-                  <DeviceShowcase laptop={heroProyecto} phone={heroProyecto}
-                                  laptopAlt={sd('heroLaptopAlt')(heroProyecto.title)}
-                                  phoneAlt={sd('heroPhoneAlt')(heroProyecto.title)}
-                                  laptopWidth="1600" laptopHeight="900" />
+                  <DeviceShowcase {...heroDispositivos} laptopWidth="1600" laptopHeight="900" />
                 </div>
               ) : (
                 <div className="hidden lg:flex flex-wrap gap-3 justify-center">
@@ -192,6 +220,38 @@ export default function ServiceDetail() {
           </div>
         </div>
       </section>
+
+      {/* ── Plantillas (solo en el abono mensual) ─────────────── */}
+      {service.plantillas && <PlantillasSection />}
+
+      {/* ── Cómo funciona: pasos numerados, si la ficha los tiene ─ */}
+      {/* {inicial} en un paso se reemplaza por el monto de "inicial" de precios.js. */}
+      {service.pasos && (
+        <section className="py-20 bg-bg-secondary/40" aria-labelledby="pasos-heading">
+          <div className="container-custom">
+            <FadeUp>
+              <h2 className="text-display-md font-bold text-text-primary mb-12 text-center" id="pasos-heading">
+                {sd('pasosHeading')}
+              </h2>
+            </FadeUp>
+            <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" role="list">
+              {service.pasos.map((paso, i) => (
+                <li key={paso.title} className="glass-card p-6">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full text-sm font-bold"
+                        style={{ background: accentBg, border: `1px solid ${accentBorder}`, color: accentColor }}
+                        aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <h3 className="mt-4 text-sm font-bold text-text-primary">{paso.title}</h3>
+                  <p className="mt-2 text-sm text-text-secondary leading-relaxed">
+                    {precios?.inicial ? paso.desc.replace('{inicial}', precios.inicial.monto) : paso.desc}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {/* ── Problema que resuelve ─────────────────────────────── */}
       <section className="py-20 border-t border-subtle" aria-labelledby="problem-heading">
@@ -246,7 +306,7 @@ export default function ServiceDetail() {
                   {sd('featuresHeading')}
                 </h2>
                 <p className="text-text-secondary leading-relaxed">
-                  {sd('featuresBody')(service.title)}
+                  {service.featuresBody ?? sd('featuresBody')(service.title)}
                 </p>
               </div>
             </FadeUp>

@@ -10,7 +10,7 @@ Cada grupo de anuncios va a la página de su servicio, nunca a la home.
 | Tiendanube | https://mtstudio.dev/servicios/tiendanube | Armado y diseño de tu tienda en Tiendanube |
 
 - **Tiendanube tiene página propia desde el 23/11/2026 y grupo de anuncios desde el 24/11/2026**, creado en pausa (ver [GOOGLE-ADS.md](GOOGLE-ADS.md)). El grupo Tiendas online sigue excluyendo "tiendanube" y "tienda nube", para que esas búsquedas vayan al grupo Tiendanube.
-- **Web con abono mensual tiene página desde el 07/12/2026, en borrador:** https://mtstudio.dev/servicios/abono-mensual. Mientras sea borrador no se prerenderiza, no está en el menú ni en el sitemap y lleva noindex. Se publica cuando estén comprobados los nombres de las marcas de ejemplo (ver [AFIRMACIONES.md](AFIRMACIONES.md)). Todavía no tiene grupo de anuncios.
+- **Web con abono mensual tiene página propia desde el 07/12/2026:** https://mtstudio.dev/servicios/abono-mensual. Se subió como borrador y se publicó el mismo día, con el OK de Ezequiel. Todavía no tiene grupo de anuncios.
 
 - **Landing page no tiene página propia** (decisión del 29/10/2026). Va como grupo aparte, con anuncios propios, a la página de diseño web: así se mide por separado sin mantener otra página. Si ese grupo convierte, se evalúa hacerle una.
 - **La integración con ARCA es solo orgánica:** no lleva grupo de anuncios.
@@ -18,7 +18,7 @@ Cada grupo de anuncios va a la página de su servicio, nunca a la home.
 
 ## Primera pantalla
 
-Las páginas de servicio (siete publicadas y Web con abono mensual, en borrador) tienen la misma estructura, en este orden:
+Las ocho páginas de servicio tienen la misma estructura, en este orden:
 
 1. El H1, que tiene que coincidir con lo que la persona buscó. Arriba va una etiqueta con el nombre del servicio, o con `etiqueta` si la ficha la tiene (en Tiendanube: "Partners certificados de Tiendanube").
 2. Para quién es.
@@ -32,7 +32,7 @@ Las páginas de servicio (siete publicadas y Web con abono mensual, en borrador)
 
 **Tiendanube, medido el 23/11/2026:** entra completa a 360×740 (la última línea termina en 735), 390×844, 412×915, 768×1024 y 1280×800. A 375×667, el tamaño del iPhone SE de 2020, "Te respondemos dentro de las 24 horas." queda 12 px abajo (diseño web, 26 px). A 320×568 los botones quedan en la segunda pantalla, como en las demás. Por eso "Cada 20 productos más" va debajo de "Qué incluye" y no junto al precio: en la primera pantalla sumaba una línea y en 360×740 la última quedaba afuera.
 
-**Web con abono mensual, medido el 07/12/2026** en la compu, con la página en borrador: entra completa a 360×740 (la última línea termina en 713), 390×844, 412×915, 768×1024 y 1280×800. A 375×667 entra el botón de WhatsApp, pero "Dejá tu consulta" no, y "Te respondemos dentro de las 24 horas." queda 46 px abajo. A 320×568 los botones quedan en la segunda pantalla, como en las demás. Para que entre a 360×740, la nota "Precio final, con Factura C." va en el mismo párrafo que el pago inicial. Al publicarla, hay que volver a medir.
+**Web con abono mensual, medido el 07/12/2026** en la compu, con la versión compilada que se publicó: entra completa a 360×740 (la última línea termina en 713), 390×844, 412×915, 768×1024 y 1280×800. A 375×667 entra el botón de WhatsApp, pero "Dejá tu consulta" no, y "Te respondemos dentro de las 24 horas." queda 46 px abajo. A 320×568 los botones quedan en la segunda pantalla, como en las demás. Para que entre a 360×740, la nota "Precio final, con Factura C." va en el mismo párrafo que el pago inicial.
 
 ## Dónde se cambia cada cosa
 

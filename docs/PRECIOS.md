@@ -14,7 +14,7 @@ Los precios viven en un solo archivo: [`src/data/precios.js`](../src/data/precio
 - Debajo, la `nota`: "Precio de diciembre, para tiendas contratadas hasta el 31/12. Precio final, con Factura C."
 - El `adicional`, "Cada 20 productos más, $ 20.000.", va debajo de "Qué incluye" y no en la primera pantalla: ahí alargaba la página y en un teléfono de 360×740 dejaba afuera la última línea.
 
-**Web con abono mensual** (https://mtstudio.dev/servicios/abono-mensual), decididos por Ezequiel el 07/12/2026. La página es un borrador hasta comprobar los nombres de las marcas de ejemplo (ver [AFIRMACIONES.md](AFIRMACIONES.md)):
+**Web con abono mensual** (https://mtstudio.dev/servicios/abono-mensual), decididos por Ezequiel el 07/12/2026. La página está publicada desde ese día:
 
 - Tienda online $ 19.900 por mes
 - Página para tu servicio $ 10.900 por mes

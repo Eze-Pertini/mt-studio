@@ -83,9 +83,9 @@ Desde el 27/11/2026 la lista de Tiendas en Tiendanube incluye "Tarjetas y fichas
 
 ### Las plantillas del abono llevan marcas de ejemplo
 
-La página Web con abono mensual (en borrador desde el 07/12/2026) muestra seis plantillas con marcas de ejemplo: Nácar, Bardal, Lirea, Amelia, Manos Mágicas y Tu Contador. En las capturas de Lirea y Amelia también se ven marcas de producto inventadas: Almena, Olea 9, Trazo y Salviar (Lirea), y Velmar, Orvella, Lumbre, Ondara y Terral (Amelia). Por eso:
+La página Web con abono mensual (publicada el 07/12/2026) muestra seis plantillas con marcas de ejemplo: Nácar, Bardal, Lirea, Amelia, Manos Mágicas y Tu Contador. En las capturas de Lirea y Amelia también se ven marcas de producto inventadas: Almena, Olea 9, Trazo y Salviar (Lirea), y Velmar, Orvella, Lumbre, Ondara y Terral (Amelia). Por eso:
 
-- **La página sigue en borrador hasta comprobar esos nombres** en Instagram y en el registro de marcas del INPI (la búsqueda gratuita, por caracteres idénticos y solo vigentes, en portaltramites.inpi.gob.ar). El 07/12/2026 una búsqueda web no encontró negocios del mismo rubro con esos nombres, pero eso no alcanza. Con los nombres comprobados, `draft` pasa a `false` en `services.js`, con el OK de Ezequiel.
+- **Los nombres:** antes de mostrarlos había que comprobarlos en Instagram y en el registro de marcas del INPI (la búsqueda gratuita, por caracteres idénticos y solo vigentes, en portaltramites.inpi.gob.ar). El 07/12/2026 una búsqueda web no encontró negocios del mismo rubro con esos nombres, y ese mismo día Ezequiel dio el OK para publicar la página. Si aparece un conflicto con alguno, se cambia la marca de ejemplo y se vuelven a sacar sus capturas.
 - **La sección dice que son marcas de ejemplo:** "Acá las ves con marcas de ejemplo".
 - **No enlaza a los sitios**, aunque Nácar y Manos Mágicas están en el servidor: solo capturas (decisión de Ezequiel del 07/12/2026), así nadie compra en una demo por error.
 - **La prueba de la primera pantalla no es un proyecto:** baja a las plantillas. Cuando haya un cliente con abono publicado, pasa a ser la prueba.

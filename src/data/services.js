@@ -353,12 +353,10 @@ export const services = [
   // tiendas de WordPress, por un abono mensual (decidido el 07/12/2026).
   // Precios en src/data/precios.js; plantillas en src/data/plantillas.js; qué
   // incluye y de dónde sale cada promesa, en docs/AFIRMACIONES.md.
-  // BORRADOR hasta comprobar los nombres de las marcas de ejemplo: no se
-  // prerenderiza, no está en el menú ni en el sitemap y lleva noindex.
+  // Publicada el 07/12/2026, con el OK de Ezequiel.
   {
     id: 'abono-mensual',
     slug: 'abono-mensual',
-    draft: true,
     updatedAt: '2026-12-07',
     icon: '◎',
     color: 'violet',

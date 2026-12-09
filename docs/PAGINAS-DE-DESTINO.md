@@ -40,11 +40,11 @@ Las ocho páginas de servicio tienen la misma estructura, en este orden:
 |---|---|
 | H1, para quién, prueba | `src/data/services.js`: `heroTitle`, `heroSubtitle`, `prueba`, también en el sub-objeto `en`. Con `prueba.ancla` en lugar de `prueba.slug`, la prueba baja a una sección de la misma página, y las capturas de la primera pantalla salen de `heroCapturas` |
 | Opción que viene elegida en el formulario | `src/data/services.js`: `formulario`. Tiene que ser uno de los `id` de `contact.serviceOptions`; sin `formulario`, viene sin elegir. La opción de un servicio en borrador solo aparece en su propia página |
-| Precios | `src/data/precios.js` (ver [PRECIOS.md](PRECIOS.md)) |
+| Precios | Los montos y la nota de Tiendanube, en `src/data/precios.json`; los nombres de los paquetes y los demás textos, en `src/data/precios.js` (ver [PRECIOS.md](PRECIOS.md)) |
 | Textos de los botones, tiempo de respuesta y mensaje precargado de WhatsApp | `src/i18n/uiText.js`: `serviceDetail.ctaWhatsapp`, `ctaFormulario`, `respuesta`, `whatsappMsg` |
 | Título y subtítulo de arriba del formulario | `src/data/services.js`: `cta.title`, `cta.subtitle` |
 | Opciones del formulario | `src/i18n/uiText.js`: `contact.serviceOptions`. El `id` es lo que llega a GA4 como `form_service`: si se cambia, los informes lo ven como otro servicio (ver [MEDICION.md](MEDICION.md)) |
 | El formulario | [`src/components/ui/ContactForm.jsx`](../src/components/ui/ContactForm.jsx), el mismo que en /contacto |
 | Plantillas de Web con abono mensual: nombre, rubro, descripción, para quién y capturas | `src/data/plantillas.js`, también el sub-objeto `en`. Las capturas van en `public/plantillas/<id>/`; después de cambiar una, correr `python scripts/generate-image-variants.py` (ver [SEO.md](SEO.md)) |
 | Textos de la sección de plantillas: título, lo que trae cada grupo (`incluye`), la tarjeta del abono, botones, mensajes de WhatsApp y diseño personalizado | `src/i18n/uiText.js`: `plantillas`. Antes de sumar un punto a `incluye`, ver [AFIRMACIONES.md](AFIRMACIONES.md) |
-| Pasos de "Cómo funciona" (por ahora, solo en Web con abono mensual) | `src/data/services.js`: `pasos`, también en `en`. `{inicial}` se reemplaza por el pago inicial de `precios.js` |
+| Pasos de "Cómo funciona" (por ahora, solo en Web con abono mensual) | `src/data/services.js`: `pasos`, también en `en`. `{inicial}` se reemplaza por el pago inicial de `precios.json` |

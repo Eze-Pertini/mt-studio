@@ -1,0 +1,20 @@
+{
+  "_leeme": "Precios de mtstudio.dev. Se cambian desde el panel de MT Studio (panel.mtstudio.dev, pestaña Precios). Montos enteros, sin puntos ni signos: 200000, no $200.000. Paso a paso en docs/PRECIOS.md.",
+  "diseno-web": {
+    "landing": 200000,
+    "sitio": 350000
+  },
+  "tiendanube": {
+    "tienda": 130000,
+    "cada-20-productos": 20000,
+    "nota": {
+      "es": "Precio de diciembre, para tiendas contratadas hasta el 31/12. Precio final, con Factura C.",
+      "en": "December price, for stores booked by December 31. Final price (Type C invoice)."
+    }
+  },
+  "abono-mensual": {
+    "tienda": 19900,
+    "sitio": 10900,
+    "inicial": 20000
+  }
+}

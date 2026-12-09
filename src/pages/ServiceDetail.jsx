@@ -133,7 +133,7 @@ export default function ServiceDetail() {
                 </FadeUp>
               )}
 
-              {/* Los montos se editan en src/data/precios.js; sin precio cargado no se muestra nada. */}
+              {/* Los montos están en src/data/precios.json y los lee precios.js; sin precio cargado no se muestra nada. */}
               {precios && (
                 <FadeUp immediate delay={0.25}>
                   <div className="mb-5 text-sm text-text-secondary">

@@ -17,7 +17,8 @@ Los precios se muestran en la primera pantalla de cada servicio que tiene precio
 | `tiendanube` → `nota` | La frase debajo del precio, en castellano (`es`) y en inglés (`en`) | La misma página |
 | `abono-mensual` → `tienda` | Tienda online, por mes | https://mtstudio.dev/servicios/abono-mensual y la tarjeta de las plantillas de tiendas |
 | `abono-mensual` → `sitio` | Página para tu servicio, por mes | La misma página y la tarjeta de las plantillas de páginas de servicios |
-| `abono-mensual` → `inicial` | El pago al empezar, por única vez | La misma página, las dos tarjetas y el paso 2 de "Cómo funciona" |
+| `abono-mensual` → `turnos` | Página con turnos y seña, por mes | La misma página y la tarjeta de las páginas con turnos (Esmaltia) |
+| `abono-mensual` → `inicial` | El pago al empezar, por única vez | La misma página, las tres tarjetas y el paso 2 de "Cómo funciona" |
 
 Lo que se decidió de cada uno:
 
@@ -25,9 +26,10 @@ Lo que se decidió de cada uno:
 - **Tiendanube:** el adicional va debajo de "Qué incluye" y no en la primera pantalla: ahí alargaba la página y en un teléfono de 360×740 dejaba afuera la última línea.
 - **Web con abono mensual**, decidido por Ezequiel el 07/12/2026:
   - El pago inicial y la nota, "Precio final, con Factura C." (en `precios.js`), van en el mismo párrafo, para que la primera pantalla entre en un teléfono de 360×740.
-  - La tarjeta de cada grupo de plantillas toma el abono de su paquete por el `id` (`tienda` o `sitio`), con el pago inicial y la nota.
+  - La tarjeta de cada grupo de plantillas toma el abono de su paquete por el `id` (`tienda`, `sitio` o `turnos`), con el pago inicial y la nota.
   - El paso 2 de "Cómo funciona" toma el monto de `inicial`: al cambiar un número, cambia en todos lados.
   - Los mensajes de WhatsApp de las plantillas no llevan el precio, así no quedan viejos.
+- **Página con turnos y seña** (la plantilla de uñas, Esmaltia): $15.900 por mes y el mismo pago inicial, decidido por Ezequiel el 10/12/2026; en la web desde el 20/12/2026. Es el plan Turnos Mensual de Mercado Pago. En inglés el paquete se llama «Booking page»: con un nombre más largo ocupaba dos renglones y el último botón quedaba afuera de la primera pantalla de 360×740.
 
 ## El 1/1/2027: fin del precio de diciembre
 
@@ -49,7 +51,7 @@ Con la etapa 4, desde la pestaña Precios del panel. Hasta entonces, o si el pan
 4. **Commit changes…** → dejá **Commit directly to the `main` branch** → **Commit changes**.
 5. Vercel compila y publica solo. Revisá la página para confirmar que se ve el cambio.
 
-**Los abonos no se cambian solo en GitHub:** también son los planes de Mercado Pago y lo que ven los clientes en «Mi abono». Hasta la etapa 4, primero se cambian en la pestaña Precios del panel, que crea el plan nuevo, y el mismo día en `precios.json`.
+**Los abonos no se cambian solo en GitHub:** también son los planes de Mercado Pago y lo que ven los clientes en «Mi abono». Hasta la etapa 4, primero se cambian en la pestaña Precios del panel, que crea el plan nuevo, y el mismo día en `precios.json`. El de turnos, por ahora, siempre así: el panel lo muestra en «Solo en Mercado Pago» y no lo cambia en la web.
 
 Si un número está mal escrito o falta, el build falla a propósito y Vercel deja publicada la versión anterior: el sitio nunca muestra "$NaN". El error dice qué campo está mal, y se ve en el panel de Vercel, en **Deployments**.
 

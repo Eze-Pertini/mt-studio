@@ -357,7 +357,7 @@ export const services = [
   {
     id: 'abono-mensual',
     slug: 'abono-mensual',
-    updatedAt: '2026-12-07',
+    updatedAt: '2026-12-20',
     icon: '❖',
     color: 'violet',
     accentHex: '#8B5CF6',
@@ -409,6 +409,7 @@ export const services = [
       'En las tiendas: Mercado Pago con tu cuenta, descuento por transferencia, envíos con tus tarifas, retiro en el local y cuenta para tus compradores',
       'En las tiendas: la carga de hasta 30 productos desde una planilla de Excel (los demás los sumás desde tu panel)',
       'En las páginas de servicios: tus servicios con botón de WhatsApp, opiniones, preguntas frecuentes y un formulario de consulta que te llega por mail y queda en tu panel',
+      'En las páginas con turnos: reserva online con día y hora, y la seña con Mercado Pago o por transferencia',
     ],
     // Va debajo de la lista como "No incluye: …". Sin el verbo ni el punto.
     excluye: 'las comisiones de Mercado Pago ni las de los envíos, la producción de fotos ni las secciones o funciones nuevas, que se cotizan aparte',
@@ -474,6 +475,7 @@ export const services = [
         'For stores: Mercado Pago with your account, bank transfer discount, shipping with your rates, local pickup, and customer accounts',
         'For stores: up to 30 products uploaded from an Excel spreadsheet (you add the rest from your dashboard)',
         'For service pages: your services with a WhatsApp button, reviews, FAQs, and an inquiry form that reaches you by email and stays in your dashboard',
+        'For booking pages: online booking by day and time, and the deposit through Mercado Pago or by bank transfer',
       ],
       excluye: 'Mercado Pago or shipping fees, product photography, or new sections or features, which are quoted separately',
 

@@ -10,9 +10,10 @@ import { useLanguage } from '@i18n/LanguageContext'
 import { t } from '@i18n/uiText'
 
 /**
- * Las plantillas de /servicios/abono-mensual: primero las tiendas y después las
- * páginas de servicios, cada grupo con su abono (src/data/precios.js), y al
- * final la consulta por un diseño personalizado. Datos en src/data/plantillas.js.
+ * Las plantillas de /servicios/abono-mensual: primero las tiendas, después las
+ * páginas de servicios y al final las páginas con turnos y seña, cada grupo con
+ * su abono (src/data/precios.js), y al final la consulta por un diseño
+ * personalizado. Datos en src/data/plantillas.js.
  *
  * Cada plantilla va en una "tira" (elegida el 07/12/2026 entre tres maquetas):
  * sus tres pantallas de celular y la de la compu a la vista. En el celular la
@@ -144,7 +145,7 @@ export default function PlantillasSection() {
 
   const precios = preciosDe('abono-mensual', lang)
   const lista = plantillas.map((p) => localizePlantilla(p, lang))
-  const grupos = ['tienda', 'sitio']
+  const grupos = ['tienda', 'sitio', 'turnos']
     .map((tipo) => ({ tipo, items: lista.filter((p) => p.tipo === tipo), precio: precios?.paquetes.find((x) => x.id === tipo) }))
     .filter((g) => g.items.length)
 

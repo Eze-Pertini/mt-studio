@@ -2,17 +2,19 @@
  * MT Studio — Plantillas del abono mensual
  * ─────────────────────────────────────────────────────────────────
  * Las plantillas que se muestran en /servicios/abono-mensual, en este orden:
- * primero las tiendas y después las páginas de servicios. Son las del sistema
- * de tiendas de WordPress, con sus marcas de ejemplo.
+ * primero las tiendas, después las páginas de servicios y al final las páginas
+ * con turnos y seña. Son las del sistema de tiendas de WordPress, con sus
+ * marcas de ejemplo.
  *
- * tipo       'tienda' o 'sitio': de ahí sale el abono (src/data/precios.js,
- *            paquete con ese id) y el mensaje de WhatsApp.
+ * tipo       'tienda', 'sitio' o 'turnos': de ahí sale el abono
+ *            (src/data/precios.js, paquete con ese id) y el mensaje de WhatsApp.
  * pantallas  capturas de celular, 390x844 con pantalla x2 (780x1688).
  * compu      captura del inicio en una compu, 1600x900.
  *
  * Las capturas son del 07/12/2026 (kit 0.8.0): las de Nácar, Bardal, Lirea,
  * Amelia y Tu Contador, de las tiendas de la compu; la de Manos Mágicas, de
- * su demo en Cloudways. Qué afirma cada descripción y de dónde sale: ver
+ * su demo en Cloudways. Las de Esmaltia, del 20/12/2026 (kit 0.11.4), de su
+ * demo en Cloudways. Qué afirma cada descripción y de dónde sale: ver
  * docs/AFIRMACIONES.md.
  */
 
@@ -135,6 +137,26 @@ export const plantillas = [
       descripcion: 'The same structure in another style: services with “Ask on WhatsApp”, the firm, client reviews, FAQs, and the inquiry form.',
       idealPara: 'accounting or law firms, consultants, and professionals',
       etiquetas: ['Home', 'Services', 'Contact'],
+    },
+  },
+  {
+    id: 'esmaltia',
+    nombre: 'Esmaltia',
+    tipo: 'turnos',
+    rubro: 'Uñas y estética',
+    descripcion: 'Reserva online en tres pasos: el servicio, el día y la hora libres, y los datos. La seña se paga con Mercado Pago o por transferencia, y la agenda la manejás desde tu panel. Es una agenda de una sola persona.',
+    idealPara: 'manicuras y estudios de uñas, cejas y pestañas, y otros servicios con turno que atiende una sola persona',
+    pantallas: [
+      { src: '/plantillas/esmaltia/celular-inicio.webp', etiqueta: 'Inicio' },
+      { src: '/plantillas/esmaltia/celular-servicios.webp', etiqueta: 'Servicios' },
+      { src: '/plantillas/esmaltia/celular-reservar.webp', etiqueta: 'Reservar' },
+    ],
+    compu: '/plantillas/esmaltia/compu-inicio.webp',
+    en: {
+      rubro: 'Nails and beauty',
+      descripcion: 'Online booking in three steps: the service, an open day and time, and their details. The deposit is paid through Mercado Pago or by bank transfer, and you manage the schedule from your dashboard. It is a one-person schedule.',
+      idealPara: 'nail artists and nail studios, brows and lashes, and other appointment-based services run by one person',
+      etiquetas: ['Home', 'Services', 'Booking'],
     },
   },
 ]

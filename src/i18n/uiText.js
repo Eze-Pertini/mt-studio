@@ -167,10 +167,10 @@ export const ui = {
     plantillas: {
       heading: 'Elegí tu plantilla',
       intro: 'Cada una se arma con tu logo, tus colores, tus fotos y tus textos. Acá las ves con marcas de ejemplo, en celular y en compu.',
-      grupos: { tienda: 'Tiendas online', sitio: 'Páginas para tu servicio' },
+      grupos: { tienda: 'Tiendas online', sitio: 'Páginas para tu servicio', turnos: 'Páginas con turnos y seña' },
       // Lo que trae cada grupo: cada punto está hecho en el sistema de tiendas
       // (ver docs/AFIRMACIONES.md antes de sumar uno).
-      incluyeTitulo: { tienda: 'Tu tienda viene lista con', sitio: 'Tu página viene lista con' },
+      incluyeTitulo: { tienda: 'Tu tienda viene lista con', sitio: 'Tu página viene lista con', turnos: 'Tu página con turnos viene lista con' },
       incluye: {
         tienda: [
           'Cobros con Mercado Pago, con tu cuenta, y por transferencia con descuento',
@@ -190,12 +190,22 @@ export const ui = {
           'Quién sos, cómo trabajás, tus horarios y tu dirección',
           'Tu panel para cambiar textos, fotos y servicios sin tocar código',
         ],
+        turnos: [
+          'Reserva online en tres pasos: el servicio, el día y la hora, y los datos',
+          'Una seña fija por servicio, con Mercado Pago (con tu cuenta) o por transferencia',
+          'El horario queda apartado mientras pagan, así nadie más lo toma',
+          'Mail de confirmación y un recordatorio el día anterior',
+          'Tu agenda en tu panel: confirmás transferencias, cambiás turnos y devolvés la seña de Mercado Pago con un botón',
+          'Tus horarios, los días que no atendés y tu política de cambios, que se ve antes de pagar',
+          'Tus servicios, opiniones, preguntas frecuentes y un botón de WhatsApp',
+        ],
       },
       abono: 'Abono',
-      grupoCta: { tienda: 'Quiero mi tienda', sitio: 'Quiero mi página' },
+      grupoCta: { tienda: 'Quiero mi tienda', sitio: 'Quiero mi página', turnos: 'Quiero mi página con turnos' },
       grupoMsg: {
         tienda: '¡Hola! Vi las tiendas con abono mensual en mtstudio.dev y quiero la mía.',
         sitio: '¡Hola! Vi las páginas con abono mensual en mtstudio.dev y quiero la mía.',
+        turnos: '¡Hola! Vi las páginas con turnos y seña en mtstudio.dev y quiero la mía.',
       },
       sinPermanencia: 'Sin permanencia: das de baja cuando quieras.',
       idealPara: 'Ideal para',
@@ -205,6 +215,7 @@ export const ui = {
       whatsappMsg: {
         tienda: (nombre) => `¡Hola! Vi la plantilla ${nombre} en mtstudio.dev y quiero mi tienda con abono mensual.`,
         sitio: (nombre) => `¡Hola! Vi la plantilla ${nombre} en mtstudio.dev y quiero mi página con abono mensual.`,
+        turnos: (nombre) => `¡Hola! Vi la plantilla ${nombre} en mtstudio.dev y quiero mi página con turnos y abono mensual.`,
       },
       altCelular: (nombre, pantalla) => `${pantalla} de la plantilla ${nombre}, en un celular`,
       altCompu: (nombre) => `Inicio de la plantilla ${nombre}, en una compu`,
@@ -422,8 +433,8 @@ export const ui = {
     plantillas: {
       heading: 'Pick your template',
       intro: 'Each one is set up with your logo, your colors, your photos, and your copy. Here you see them with sample brands, on a phone and on a computer.',
-      grupos: { tienda: 'Online stores', sitio: 'Pages for your service' },
-      incluyeTitulo: { tienda: 'Your store comes ready with', sitio: 'Your page comes ready with' },
+      grupos: { tienda: 'Online stores', sitio: 'Pages for your service', turnos: 'Pages with bookings and deposits' },
+      incluyeTitulo: { tienda: 'Your store comes ready with', sitio: 'Your page comes ready with', turnos: 'Your booking page comes ready with' },
       incluye: {
         tienda: [
           'Mercado Pago payments with your own account, and bank transfers with a discount',
@@ -443,12 +454,22 @@ export const ui = {
           'Who you are, how you work, your hours, and your address',
           'Your dashboard to change copy, photos, and services without touching code',
         ],
+        turnos: [
+          'Online booking in three steps: the service, the day and time, and their details',
+          'A fixed deposit per service, through Mercado Pago (with your account) or by bank transfer',
+          'The time slot is held while they pay, so nobody else can take it',
+          'A confirmation email and a reminder the day before',
+          'Your schedule in your dashboard: confirm transfers, move appointments, and refund Mercado Pago deposits with one button',
+          'Your hours, the days you are closed, and your cancellation policy, shown before paying',
+          'Your services, reviews, FAQs, and a WhatsApp button',
+        ],
       },
       abono: 'Monthly plan',
-      grupoCta: { tienda: 'I want my store', sitio: 'I want my page' },
+      grupoCta: { tienda: 'I want my store', sitio: 'I want my page', turnos: 'I want my booking page' },
       grupoMsg: {
         tienda: 'Hi! I saw the stores on a monthly plan on mtstudio.dev and I want mine.',
         sitio: 'Hi! I saw the service pages on a monthly plan on mtstudio.dev and I want mine.',
+        turnos: 'Hi! I saw the booking pages with deposits on mtstudio.dev and I want mine.',
       },
       sinPermanencia: 'No minimum term: cancel whenever you want.',
       idealPara: 'Ideal for',
@@ -457,6 +478,7 @@ export const ui = {
       whatsappMsg: {
         tienda: (name) => `Hi! I saw the ${name} template on mtstudio.dev and I want my store on the monthly plan.`,
         sitio: (name) => `Hi! I saw the ${name} template on mtstudio.dev and I want my page on the monthly plan.`,
+        turnos: (name) => `Hi! I saw the ${name} template on mtstudio.dev and I want my booking page on the monthly plan.`,
       },
       altCelular: (name, screen) => `${screen} of the ${name} template, on a phone`,
       altCompu: (name) => `Home page of the ${name} template, on a computer`,

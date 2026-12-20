@@ -577,6 +577,62 @@
       }
     ]
   },
+  "/plantillas/esmaltia/celular-inicio.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/esmaltia/celular-inicio-480.d3d1b38b.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/esmaltia/celular-inicio-768.723a59db.webp"
+      }
+    ]
+  },
+  "/plantillas/esmaltia/celular-reservar.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/esmaltia/celular-reservar-480.ef6c4be5.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/esmaltia/celular-reservar-768.775fc795.webp"
+      }
+    ]
+  },
+  "/plantillas/esmaltia/celular-servicios.webp": {
+    "width": 780,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/esmaltia/celular-servicios-480.d904d678.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/esmaltia/celular-servicios-768.3dc4d78b.webp"
+      }
+    ]
+  },
+  "/plantillas/esmaltia/compu-inicio.webp": {
+    "width": 1600,
+    "variants": [
+      {
+        "width": 480,
+        "src": "/media/plantillas/esmaltia/compu-inicio-480.1f4f6418.webp"
+      },
+      {
+        "width": 768,
+        "src": "/media/plantillas/esmaltia/compu-inicio-768.265a0a2d.webp"
+      },
+      {
+        "width": 1200,
+        "src": "/media/plantillas/esmaltia/compu-inicio-1200.5945fa1d.webp"
+      }
+    ]
+  },
   "/plantillas/lirea/celular-ficha.webp": {
     "width": 780,
     "variants": [

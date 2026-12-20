@@ -15,6 +15,7 @@
   "abono-mensual": {
     "tienda": 19900,
     "sitio": 10900,
+    "turnos": 15900,
     "inicial": 20000
   }
 }

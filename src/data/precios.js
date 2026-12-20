@@ -84,15 +84,17 @@ export const precios = {
       texto: { es: 'Cada 20 productos más, {monto}.', en: 'Every 20 extra products, {monto}.' },
     },
   },
-  // Web con abono mensual: tiendas y páginas de servicios hechas con nuestras
-  // plantillas de WordPress. Precios y condiciones decididos el 07/12/2026
-  // (ver docs/PRECIOS.md). Cada plantilla toma su abono de acá por el id.
-  // Los dos abonos son también los planes de Mercado Pago: el panel cambia los
-  // dos juntos.
+  // Web con abono mensual: tiendas, páginas de servicios y páginas con turnos
+  // hechas con nuestras plantillas de WordPress. Precios y condiciones decididos
+  // el 07/12/2026, y el de turnos el 10/12/2026 (ver docs/PRECIOS.md). Cada
+  // plantilla toma su abono de acá por el id. Los abonos son también los planes
+  // de Mercado Pago: el panel cambia juntos los de tienda y sitio; el de turnos,
+  // por ahora, solo en Mercado Pago (acá se cambia a mano).
   'abono-mensual': {
     paquetes: [
       { id: 'tienda', nombre: { es: 'Tienda online', en: 'Online store' }, mensual: monto('abono-mensual', 'tienda') },
       { id: 'sitio', nombre: { es: 'Página para tu servicio', en: 'Page for your service' }, mensual: monto('abono-mensual', 'sitio') },
+      { id: 'turnos', nombre: { es: 'Página con turnos y seña', en: 'Booking page' }, mensual: monto('abono-mensual', 'turnos') },
     ],
     inicial: {
       monto: monto('abono-mensual', 'inicial'),

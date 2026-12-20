@@ -400,7 +400,7 @@ export const services = [
     featuresBody: 'Lo que va con el abono, sea una tienda o una página para tu servicio.',
     features: [
       'La plantilla que elijas, armada con tu logo, tus colores, tus fotos y tus textos',
-      'Tu dominio .com.ar a tu nombre, con la renovación de cada año incluida',
+      'Tu dominio .com.ar, con la renovación de cada año incluida',
       'Servidor con https y el envío de los mails de tu sitio (pedidos o consultas)',
       'Copias de seguridad todas las noches, cifradas y guardadas fuera del servidor',
       'Actualizaciones de WordPress y de los plugins, y seguridad',
@@ -466,7 +466,7 @@ export const services = [
       featuresBody: 'What comes with the monthly plan, for a store or a page for your service.',
       features: [
         'The template you pick, set up with your logo, colors, photos, and copy',
-        'Your .com.ar domain in your name, with each yearly renewal included',
+        'Your .com.ar domain, with each yearly renewal included',
         'Server with https and delivery of your site’s emails (orders or inquiries)',
         'Nightly backups, encrypted and stored off the server',
         'WordPress and plugin updates, and security',
